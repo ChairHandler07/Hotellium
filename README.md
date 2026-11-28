@@ -1,58 +1,147 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Hotellium — Hotel Reservation System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Hotellium is a Laravel-based hotel reservation web application. It provides customer booking workflows and administrative tools for managing rooms, reservations, booking statuses, and contact inquiries.
 
-## About Laravel
+> This repository represents an academic / portfolio project. Review the application's validation, authorization, payment workflow, and deployment configuration before using it with real customers or production data.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Features
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Customer features
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- Register and sign in to an account
+- Browse available rooms and view room details
+- Submit a reservation with check-in date, check-out date, and guest count
+- Validate booking dates and room guest capacity
+- Calculate a booking total from the room price and number of nights
+- View booking details and reservation status
+- Cancel eligible pending or confirmed bookings
+- Submit a review for a completed booking
+- Send a contact inquiry
 
-## Learning Laravel
+### Administration features
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- View a dashboard with room, booking, user, inquiry, and revenue summaries
+- Add, view, update, and delete room listings
+- Review customer bookings
+- Update booking and payment-status fields
+- View contact inquiries and mark inquiries as read
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Payment status is tracked in the application. The source currently does not document an integrated third-party payment gateway.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Technology stack
 
-## Agentic Development
+| Area | Technology |
+| --- | --- |
+| Backend | PHP 8.3, Laravel 13 |
+| Authentication | Laravel Jetstream, Fortify, Sanctum |
+| UI / server-rendered views | Blade, Livewire |
+| Frontend tooling | Vite, Tailwind CSS |
+| Database | Laravel-supported database configured in .env |
+| Automated tests | PHPUnit |
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Application structure
 
-```bash
-composer require laravel/boost --dev
+~~~text
+.
+├── app/
+│   ├── Actions/                # Authentication and profile actions
+│   ├── Http/Controllers/        # Booking, room, review, and inquiry logic
+│   └── Models/                  # User, Room, Booking, Review, ContactInquiry
+├── database/
+│   ├── migrations/              # Database schema
+│   └── seeders/                 # Development seed data
+├── resources/
+│   ├── views/                   # Blade templates
+│   ├── css/
+│   └── js/
+├── routes/
+│   ├── web.php
+│   └── api.php
+├── public/
+├── package.json
+└── composer.json
+~~~
 
-php artisan boost:install
-```
+## Getting started
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### Prerequisites
 
-## Contributing
+- PHP 8.3 or compatible version
+- Composer
+- Node.js and npm
+- A database supported by the Laravel configuration
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 1. Install PHP dependencies
 
-## Code of Conduct
+~~~bash
+composer install
+~~~
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 2. Configure the environment
 
-## Security Vulnerabilities
+~~~bash
+cp .env.example .env
+php artisan key:generate
+~~~
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+On Windows PowerShell, use Copy-Item .env.example .env instead of cp.
 
-## License
+Update the database settings in .env before running migrations.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### 3. Create the database schema
+
+~~~bash
+php artisan migrate --seed
+~~~
+
+Review the seeders before running them against any database containing important data.
+
+### 4. Install and build frontend assets
+
+~~~bash
+npm install
+npm run build
+~~~
+
+### 5. Start the application
+
+~~~bash
+php artisan serve
+~~~
+
+For frontend asset hot-reloading during development, run this in a separate terminal:
+
+~~~bash
+npm run dev
+~~~
+
+Open the local address printed by Artisan, normally http://127.0.0.1:8000.
+
+## Useful commands
+
+| Command | Purpose |
+| --- | --- |
+| php artisan migrate | Apply database migrations |
+| php artisan migrate:rollback | Roll back the latest migration batch |
+| php artisan test | Run the automated test suite |
+| npm run dev | Start Vite in development mode |
+| npm run build | Build frontend assets for production |
+
+## Data model
+
+The main application models are:
+
+- **User** — customer and administrator accounts
+- **Room** — room details, pricing, capacity, and availability data
+- **Booking** — reservation dates, guest count, price, booking status, and payment status
+- **Review** — customer feedback associated with a booking
+- **ContactInquiry** — messages submitted through the contact form
+
+## Security and production notes
+
+- Keep .env private and never commit production credentials.
+- Configure a production database and secure application key before deployment.
+- Review authorization for every administrative action.
+- Connect a payment provider before describing the application as supporting online payments.
+- Add and run tests for booking overlap, cancellation, authorization, and payment-status changes.
+- Do not use development seed accounts or sample data in production.
